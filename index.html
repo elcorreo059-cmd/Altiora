@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Altiora Core">
-<title id="app-doc-title">Altiora Core v7.2 · ERP Financiero, Cartera &amp; Tesorería</title>
+<title id="app-doc-title">Altiora Core v7.3 · ERP Financiero, Cartera &amp; Tesorería</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
   (function() {
@@ -779,7 +779,7 @@ html, body { overflow-x: hidden; max-width: 100vw; -webkit-text-size-adjust: 100
       </div>
       <div class="brand-text">
         <strong>Altiora</strong>
-        <span id="brand-version-sub">Core financiero v7.2</span>
+        <span id="brand-version-sub">Core financiero v7.3</span>
       </div>
     </div>
 
@@ -968,7 +968,7 @@ html, body { overflow-x: hidden; max-width: 100vw; -webkit-text-size-adjust: 100
  ALTIORA CORE v6.4 · Motor de cartera, tesorería, NCF DGII y Castillo Rent Car
  ============================================================ */
 
- var APP_VERSION = 'v7.2';
+ var APP_VERSION = 'v7.3';
  var STORAGE_KEY = 'altiora_core_erp_v5';
  var LEGACY_KEYS = ['altiora_core_erp_v4', 'altiora_core_erp_v3', 'altiora_core_erp_v2'];
  var CLOUD_KEY = 'altiora_core_cloud_v2';
@@ -14751,6 +14751,498 @@ html, body { overflow-x: hidden; max-width: 100vw; -webkit-text-size-adjust: 100
   return html;
  };
 
+ /* ═══════════════════════════════════════════════════════════════════════
+    SECTION 41 · ALTIORA CORE v7.3: EXPERIENCIA UI/UX MODERNA REVERSIBLE,
+    TABLAS DENSAS, FONDOS EN CUSTODIA, BOLSAS DE LIQUIDEZ Y BLOQUEO POR PIN
+    ═══════════════════════════════════════════════════════════════════════ */
+
+ var V73_DESIGN_KEY = 'altiora_ui_v73_active';
+ var V73_DENSITY_KEY = 'altiora_ui_density';
+ var V73_LOCKED_KEY = 'altiora_screen_locked';
+
+ function isV73DesignActive() {
+  var v = localStorage.getItem(V73_DESIGN_KEY);
+  return v === null ? true : v === 'true';
+ }
+
+ function getUiDensity() {
+  return localStorage.getItem(V73_DENSITY_KEY) || 'compact';
+ }
+
+ /* Inyectar estilos CSS de la Fase 1 (Diseño v7.3 con botón de reversión instantánea) */
+ function applyV73DesignTheme() {
+  var existing = document.getElementById('altiora-v73-style');
+  var active = isV73DesignActive();
+  var density = getUiDensity();
+
+  if (!active) {
+   if (existing) existing.remove();
+   document.documentElement.removeAttribute('data-v73-ui');
+   document.documentElement.removeAttribute('data-density');
+   return;
+  }
+
+  document.documentElement.setAttribute('data-v73-ui', 'true');
+  document.documentElement.setAttribute('data-density', density);
+
+  if (!existing) {
+   existing = document.createElement('style');
+   existing.id = 'altiora-v73-style';
+   document.head.appendChild(existing);
+  }
+
+  existing.textContent = `
+   /* Cabeceras de tabla fijas (Sticky Headers) */
+   html[data-v73-ui="true"] .table-wrap {
+    max-height: 74vh;
+    overflow-y: auto;
+    position: relative;
+    border-radius: 12px;
+   }
+   html[data-v73-ui="true"] .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    user-select: none;
+   }
+   html[data-v73-ui="true"] .table th.sortable {
+    cursor: pointer;
+    transition: background .15s;
+   }
+   html[data-v73-ui="true"] .table th.sortable:hover {
+    background: var(--surface-hover, rgba(255,255,255,0.04));
+    color: var(--accent);
+   }
+
+   /* Densidad de tablas: Cómoda vs Compacta */
+   html[data-v73-ui="true"][data-density="compact"] .table td,
+   html[data-v73-ui="true"][data-density="compact"] .table th {
+    padding: 6px 10px;
+    font-size: 12px;
+   }
+   html[data-v73-ui="true"][data-density="compact"] .btn-sm {
+    padding: 3px 8px;
+    font-size: 11px;
+   }
+   html[data-v73-ui="true"][data-density="comfortable"] .table td,
+   html[data-v73-ui="true"][data-density="comfortable"] .table th {
+    padding: 12px 14px;
+    font-size: 13.5px;
+   }
+
+   /* Distinción visual de filas editadas o revertidas */
+   html[data-v73-ui="true"] tr.is-edited-row {
+    background: rgba(245, 158, 11, 0.05);
+    border-left: 3px solid var(--amber) !important;
+   }
+   html[data-v73-ui="true"] tr.is-reverted-row {
+    background: rgba(239, 68, 68, 0.05);
+    border-left: 3px solid var(--red) !important;
+    opacity: 0.75;
+   }
+
+   /* Barra superior ordenada con menú desplegable */
+   html[data-v73-ui="true"] .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+   }
+   .v73-util-menu {
+    position: relative;
+    display: inline-block;
+   }
+   .v73-menu-popup {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    padding: 8px;
+    min-width: 250px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+   }
+   .v73-menu-item {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    transition: background .12s;
+   }
+   .v73-menu-item:hover {
+    background: var(--surface-hover, rgba(255,255,255,0.06));
+    color: var(--accent);
+   }
+
+   /* Bloqueo de pantalla por PIN */
+   #v73-lock-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 10, 19, 0.96);
+    backdrop-filter: blur(16px);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    color: #fff;
+   }
+  `;
+ }
+
+ /* Alternar diseño v7.3 / v7.2 Clásico a petición del usuario */
+ root.App.toggleV73Design = function (forceVal) {
+  var curr = isV73DesignActive();
+  var next = typeof forceVal === 'boolean' ? forceVal : !curr;
+  localStorage.setItem(V73_DESIGN_KEY, String(next));
+  applyV73DesignTheme();
+  render();
+  if (next) {
+   toast('✓ Diseño Moderno v7.3 activado (Tablas sticky, menú ordenado y densidad compacta).', 'ok');
+  } else {
+   toast('↩️ Diseño Clásico v7.2 restaurado con éxito.', 'ok');
+  }
+ };
+
+ root.App.setUiDensity = function (d) {
+  localStorage.setItem(V73_DENSITY_KEY, d);
+  applyV73DesignTheme();
+  toast('Densidad cambiada a: ' + (d === 'compact' ? 'Compacta' : 'Cómoda'), 'ok');
+ };
+
+ /* 1. Inyectar botón de switch de diseño y menú de utilidades en la Topbar */
+ function injectV73TopbarControls() {
+  var topbarRight = document.querySelector('.topbar-actions');
+  if (!topbarRight || document.getElementById('v73-topbar-wrapper')) return;
+
+  var wrap = document.createElement('div');
+  wrap.id = 'v73-topbar-wrapper';
+  wrap.style.cssText = 'display:inline-flex;align-items:center;gap:6px';
+
+  var isV73 = isV73DesignActive();
+  var density = getUiDensity();
+
+  wrap.innerHTML = `
+   <div class="v73-util-menu" id="v73-menu-container">
+    <button type="button" class="btn btn-outline btn-sm" onclick="App.toggleUtilMenu(event)" style="font-weight:700">
+     ⚙️ Herramientas ▾
+    </button>
+    <div class="v73-menu-popup" id="v73-util-popup" style="display:none">
+     <div style="padding:4px 8px;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Personalización de Diseño</div>
+     <button type="button" class="v73-menu-item" onclick="App.toggleV73Design();App.closeUtilMenu()">
+      ${isV73 ? '↩️ Volver al Diseño Clásico v7.2' : '🎨 Activar Diseño Moderno v7.3'}
+     </button>
+     <button type="button" class="v73-menu-item" onclick="App.setUiDensity('${density === 'compact' ? 'comfortable' : 'compact'}');App.closeUtilMenu()">
+      📐 Densidad: <b>${density === 'compact' ? 'Compacta (Cambiar a Cómoda)' : 'Cómoda (Cambiar a Compacta)'}</b>
+     </button>
+     <div style="border-top:1px solid var(--line);margin:4px 0"></div>
+     <div style="padding:4px 8px;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Seguridad y Bóvedas</div>
+     <button type="button" class="v73-menu-item" onclick="App.bloquearPantallaPin();App.closeUtilMenu()">
+      🔒 Bloquear Pantalla por PIN
+     </button>
+     <button type="button" class="v73-menu-item" onclick="App.openBolsasLiquidezModal();App.closeUtilMenu()">
+      👛 Bolsillos de Liquidez Libre Real
+     </button>
+     <button type="button" class="v73-menu-item" onclick="App.openRecuperarDatosV70Modal();App.closeUtilMenu()">
+      🛟 Recuperador de Datos y Copias
+     </button>
+    </div>
+   </div>
+   <button type="button" class="btn btn-outline btn-sm" onclick="App.toggleV73Design()" title="Activar o desactivar las mejoras visuales de la Fase 1" style="border-color:${isV73 ? 'var(--accent)' : 'var(--amber)'};color:${isV73 ? 'var(--accent)' : 'var(--amber)'};font-size:11px;font-weight:700">
+    ${isV73 ? '🎨 Diseño v7.3' : '↩️ Diseño v7.2'}
+   </button>
+  `;
+
+  topbarRight.insertBefore(wrap, topbarRight.firstChild);
+ }
+
+ root.App.toggleUtilMenu = function (e) {
+  if (e) e.stopPropagation();
+  var p = document.getElementById('v73-util-popup');
+  if (p) p.style.display = p.style.display === 'none' ? 'flex' : 'none';
+ };
+
+ root.App.closeUtilMenu = function () {
+  var p = document.getElementById('v73-util-popup');
+  if (p) p.style.display = 'none';
+ };
+
+ document.addEventListener('click', function (e) {
+  var c = document.getElementById('v73-menu-container');
+  if (c && !c.contains(e.target)) root.App.closeUtilMenu();
+ });
+
+ /* 2. Bloqueo de Pantalla por PIN (Fase 3 - Seguridad Operativa) */
+ root.App.bloquearPantallaPin = function () {
+  localStorage.setItem(V73_LOCKED_KEY, 'true');
+  renderScreenLock();
+ };
+
+ function isScreenLocked() {
+  return localStorage.getItem(V73_LOCKED_KEY) === 'true';
+ }
+
+ function renderScreenLock() {
+  var ex = document.getElementById('v73-lock-overlay');
+  if (!isScreenLocked()) {
+   if (ex) ex.remove();
+   return;
+  }
+  if (ex) return;
+
+  var div = document.createElement('div');
+  div.id = 'v73-lock-overlay';
+  div.innerHTML = `
+   <div style="max-width:320px;width:100%;text-align:center;background:var(--surface,#111827);border:1px solid var(--line,#1f2937);border-radius:18px;padding:32px 24px;box-shadow:0 25px 60px rgba(0,0,0,0.6)">
+    <div style="font-size:38px;margin-bottom:8px">🔒</div>
+    <h3 style="margin:0 0 4px;font-size:18px;font-weight:800">Altiora Core Protegido</h3>
+    <p style="font-size:12.5px;color:var(--muted,#9ca3af);margin:0 0 20px">Introduce tu PIN de 4 dígitos para desbloquear la sesión</p>
+    <input type="password" id="v73-unlock-pin" inputmode="numeric" maxlength="4" placeholder="••••" style="width:100%;text-align:center;letter-spacing:14px;font-size:26px;font-weight:800;padding:12px;border-radius:12px;border:1px solid var(--line,#374151);background:var(--bg,#0b0f19);color:#fff;margin-bottom:16px" autofocus>
+    <button type="button" class="btn btn-primary" onclick="App.desbloquearPantallaPin()" style="width:100%;padding:12px;font-weight:700">Desbloquear</button>
+   </div>
+  `;
+  document.body.appendChild(div);
+  setTimeout(function () {
+   var inp = document.getElementById('v73-unlock-pin');
+   if (inp) {
+    inp.focus();
+    inp.onkeydown = function (e) { if (e.key === 'Enter') root.App.desbloquearPantallaPin(); };
+   }
+  }, 40);
+ }
+
+ root.App.desbloquearPantallaPin = function () {
+  var inp = document.getElementById('v73-unlock-pin');
+  var entered = inp ? inp.value.trim() : '';
+  var expected = String((db && db.config && db.config.pinSeguridad) || '1234').trim();
+  if (entered !== expected) {
+   if (inp) { inp.value = ''; inp.focus(); }
+   return toast('PIN incorrecto. Intenta nuevamente.', 'err');
+  }
+  localStorage.removeItem(V73_LOCKED_KEY);
+  renderScreenLock();
+  toast('Sesión desbloqueada con éxito.', 'ok');
+ };
+
+ /* 3. Bolsillos de Liquidez Libre Real en Tesorería (Fase 2) */
+ root.App.calcularBolsasLiquidez = function () {
+  var liqBruta = num(db.disponible);
+  // Fondos de propietarios retenidos por liquidar
+  var retenidoPropietarios = 0;
+  (db.alquileres || []).forEach(function (a) {
+   if (a.origenInmueble === 'CONSIGNACION' && Array.isArray(a.historial)) {
+    a.historial.forEach(function (h) {
+     if (h && !h.liquidadoAlDueno && num(h.netoPropietario) > 0) {
+      retenidoPropietarios += num(h.netoPropietario);
+     }
+    });
+   }
+  });
+
+  // Depósitos de garantía en custodia (pasivos con inquilinos)
+  var depositosCustodia = 0;
+  (db.alquileres || []).forEach(function (a) {
+   if (a.estado === 'Activa' && num(a.depositoDOP) > 0) {
+    depositosCustodia += num(a.depositoDOP);
+   }
+  });
+
+  // Fondos de impuestos/trámites retenidos (3% DGII de trámites inmobiliarios abiertos)
+  var tramitesRetenidos = 0;
+  (db.tramites || []).forEach(function (t) {
+   if (t.estado === 'En Proceso' && num(t.impuestoAproxDOP) > 0) {
+    tramitesRetenidos += num(t.impuestoAproxDOP);
+   }
+  });
+
+  var liqLibre = r2(liqBruta - retenidoPropietarios - depositosCustodia - tramitesRetenidos);
+
+  return {
+   bruta: liqBruta,
+   libre: liqLibre,
+   retenidoPropietarios: r2(retenidoPropietarios),
+   depositosCustodia: r2(depositosCustodia),
+   tramitesRetenidos: r2(tramitesRetenidos)
+  };
+ };
+
+ root.App.openBolsasLiquidezModal = function () {
+  var b = root.App.calcularBolsasLiquidez();
+  openModal(`<div class="modal-backdrop" onclick="if(event.target===this)App.closeModal()"><div class="modal-card">
+   <div class="modal-head">
+    <div><h3>👛 Bolsillos y Liquidez Libre Real</h3><p>Separación contable entre dinero propio y fondos de terceros</p></div>
+    <button class="btn btn-outline btn-sm" onclick="App.closeModal()">&times;</button>
+   </div>
+   <div class="modal-body stack">
+    <div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:12px;padding:16px;text-align:center">
+     <div style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700">Liquidez Libre Real (Disponible para prestar/operar)</div>
+     <div style="font-size:28px;font-weight:800;color:var(--accent);margin-top:4px">${money(b.libre)}</div>
+     <div style="font-size:11.5px;color:var(--muted);margin-top:2px">De un saldo total en bóvedas de ${money(b.bruta)}</div>
+    </div>
+    <div class="card"><div class="card-body tight">
+     <div class="kv"><span>Saldo Total en Bóvedas y Bancos</span><span class="strong">${money(b.bruta)}</span></div>
+     <div class="kv"><span>(-) Fondos de Propietarios en Custodia</span><span class="neg strong">-${money(b.retenidoPropietarios)}</span></div>
+     <div class="kv"><span>(-) Depósitos de Garantía de Inquilinos</span><span class="neg strong">-${money(b.depositosCustodia)}</span></div>
+     <div class="kv"><span>(-) Anticipos para Trámites e Impuestos DGII</span><span class="neg strong">-${money(b.tramitesRetenidos)}</span></div>
+     <div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px">
+      <span><b>= LIQUIDEZ NETA OPERATIVA REAL</b></span>
+      <span class="pos strong" style="font-size:16px">${money(b.libre)}</span>
+     </div>
+    </div></div>
+   </div>
+   <div class="modal-foot">
+    <button class="btn btn-primary" onclick="App.closeModal()">Entendido</button>
+   </div>
+  </div></div>`);
+ };
+
+ /* 4. Adjuntar Comprobante Fotográfico / Baucher en Recibos (Fase 2) */
+ var _v72OpenReciboEditor = root.App.openReciboEditor;
+ root.App.openReciboEditor = function (id) {
+  _v72OpenReciboEditor(id);
+  var r = db.recibos.filter(function (x) { return x.id === id; })[0];
+  if (!r) return;
+
+  setTimeout(function () {
+   var foot = document.querySelector('.modal-card .modal-body');
+   if (!foot || document.getElementById('rc-comprobante-box')) return;
+   var div = document.createElement('div');
+   div.id = 'rc-comprobante-box';
+   div.className = 'field';
+   div.innerHTML = `
+    <label class="label">📎 Comprobante / Baucher de transferencia (Foto o PDF)</label>
+    <div class="row wrap" style="gap:10px;align-items:center">
+     <input type="file" id="rc-file-input" accept="image/*,.pdf" style="display:none" onchange="App._cargarComprobanteRecibo(this, '${r.id}')">
+     <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('rc-file-input').click()">📷 Seleccionar comprobante</button>
+     <span id="rc-comprobante-name" style="font-size:12px;color:var(--muted)">${r.comprobanteUrl ? '✓ Comprobante guardado' : 'Sin comprobante adjunto'}</span>
+     ${r.comprobanteUrl ? `<button type="button" class="btn btn-outline btn-sm" onclick="App._verComprobante('${r.id}')">👁️ Ver</button> <button type="button" class="btn btn-danger-ghost btn-sm" onclick="App._quitarComprobante('${r.id}')">🗑️</button>` : ''}
+    </div>
+   `;
+   foot.appendChild(div);
+  }, 30);
+ };
+
+ root.App._cargarComprobanteRecibo = function (input, id) {
+  var file = input.files && input.files[0];
+  if (!file) return;
+  if (file.size > 2.5 * 1024 * 1024) return toast('El comprobante debe ser menor a 2.5 MB.', 'err');
+  var reader = new FileReader();
+  reader.onload = function (e) {
+   var r = db.recibos.filter(function (x) { return x.id === id; })[0];
+   if (!r) return;
+   r.comprobanteUrl = e.target.result;
+   r.comprobanteNombre = file.name;
+   var lbl = document.getElementById('rc-comprobante-name');
+   if (lbl) lbl.textContent = '✓ ' + file.name + ' (listo para guardar)';
+   toast('Comprobante cargado con éxito.', 'ok');
+  };
+  reader.readAsDataURL(file);
+ };
+
+ root.App._verComprobante = function (id) {
+  var r = db.recibos.filter(function (x) { return x.id === id; })[0];
+  if (!r || !r.comprobanteUrl) return toast('No hay comprobante adjunto.', 'err');
+  openModal(`<div class="modal-backdrop" onclick="if(event.target===this)App.closeModal()"><div class="modal-card">
+   <div class="modal-head"><div><h3>Comprobante · Recibo ${esc(r.id)}</h3><p>${esc(r.comprobanteNombre || '')}</p></div><button class="btn btn-outline btn-sm" onclick="App.closeModal()">&times;</button></div>
+   <div class="modal-body stack" style="text-align:center">
+    ${r.comprobanteUrl.indexOf('data:image') === 0 ? `<img src="${r.comprobanteUrl}" style="max-width:100%;max-height:70vh;border-radius:10px">` : `<iframe src="${r.comprobanteUrl}" style="width:100%;height:60vh;border:none"></iframe>`}
+   </div>
+   <div class="modal-foot"><button class="btn btn-primary" onclick="App.closeModal()">Cerrar</button></div>
+  </div></div>`);
+ };
+
+ root.App._quitarComprobante = function (id) {
+  var r = db.recibos.filter(function (x) { return x.id === id; })[0];
+  if (!r) return;
+  delete r.comprobanteUrl;
+  delete r.comprobanteNombre;
+  toast('Comprobante eliminado.', 'ok');
+  root.App.openReciboEditor(id);
+ };
+
+ /* 5. Inquilinato: Abonos Parciales con Arrastre de Saldo y Alertas de Renovación (Fase 3) */
+ var _v72SaveCobroRenta = root.App.saveCobroRenta;
+ root.App.saveCobroRenta = function (id) {
+  var a = (db.alquileres || []).filter(function (x) { return x.id === id; })[0];
+  if (!a) return;
+  var cobrado = numVal('cr-renta-monto');
+  var rentaEsperada = num(a.saldoPendienteRenta) > 0 ? num(a.saldoPendienteRenta) : num(a.rentaDOP);
+
+  // Si fue un abono parcial, registrar el abono y actualizar el saldo pendiente arrastrado
+  if (cobrado > 0 && cobrado < rentaEsperada - 0.01) {
+   tomarSnapshot();
+   var saldoRestante = r2(rentaEsperada - cobrado);
+   a.saldoPendienteRenta = saldoRestante;
+   a.ultimoAbonoParcial = { fecha: todayISO(), monto: cobrado, restante: saldoRestante };
+   _v72SaveCobroRenta(id);
+   a.estado = 'Abono Parcial (Resta ' + money(saldoRestante) + ')';
+   save();
+   toast('Abono parcial de ' + money(cobrado) + ' registrado. Queda un balance pendiente de ' + money(saldoRestante) + ' arrastrado.', 'ok');
+   return;
+  }
+
+  // Si completó la renta completa, limpiar el saldo pendiente arrastrado
+  a.saldoPendienteRenta = 0;
+  delete a.ultimoAbonoParcial;
+  _v72SaveCobroRenta(id);
+ };
+
+ /* Alertas de Renovación de Alquileres a 90 días */
+ function getAlquileresPorVencer(diasLimite) {
+  var limite = diasLimite || 90;
+  var hoy = todayISO();
+  return (db.alquileres || []).filter(function (a) {
+   if (a.estado !== 'Activa' || !a.fin) return false;
+   var diff = daysBetween(hoy, a.fin);
+   return diff >= 0 && diff <= limite;
+  });
+ }
+
+ root.App.openAlertasRenovacionModal = function () {
+  var lista = getAlquileresPorVencer(90);
+  openModal(`<div class="modal-backdrop" onclick="if(event.target===this)App.closeModal()"><div class="modal-card">
+   <div class="modal-head"><div><h3>📅 Alertas de Renovación de Alquileres</h3><p>Contratos con vencimiento en los próximos 90 días</p></div><button class="btn btn-outline btn-sm" onclick="App.closeModal()">&times;</button></div>
+   <div class="modal-body stack">
+    <div class="card"><div class="card-body tight table-wrap">
+     <table class="table">
+      <thead><tr><th>Inquilino</th><th>Inmueble</th><th>Fin Contrato</th><th class="num">Renta</th><th>Días restantes</th><th>Acción</th></tr></thead>
+      <tbody>${lista.map(function (a) {
+       var d = daysBetween(todayISO(), a.fin);
+       return `<tr>
+        <td><b>${esc(a.inquilino)}</b><div class="sub">${esc(a.telefono || '')}</div></td>
+        <td>${esc(nombreInmuebleAlquiler(a))}</td>
+        <td>${fmtDate(a.fin)}</td>
+        <td class="num strong">${money(a.rentaDOP)}</td>
+        <td><span class="badge ${d <= 30 ? 'b-red' : 'b-amber'}">${d} días</span></td>
+        <td class="nowrap">
+         <button class="btn btn-outline btn-sm" onclick="App.descargarContratoWord('${a.id}')">📄 Renovar Word</button>
+        </td>
+       </tr>`;
+      }).join('') || '<tr><td colspan="6"><div class="empty">No hay contratos por vencer en los próximos 90 días.</div></td></tr>'}</tbody>
+     </table>
+    </div></div>
+   </div>
+   <div class="modal-foot"><button class="btn btn-primary" onclick="App.closeModal()">Cerrar</button></div>
+  </div></div>`);
+ };
+
  ensureUsuariosInit();
  getReglasWA();
  var _purgedOnBoot = root.App._purgarFicticiosYRescatarReales(db, false);
@@ -14758,6 +15250,9 @@ html, body { overflow-x: hidden; max-width: 100vw; -webkit-text-size-adjust: 100
  autoFacturacionMensual();
  updateTopbarUserChip();
  injectRecuperarV70TopbarButton();
+ applyV73DesignTheme();
+ injectV73TopbarControls();
+ renderScreenLock();
  if (_purgedOnBoot || _resetOnBoot) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
  }
