@@ -766,6 +766,195 @@ html, body { overflow-x: hidden; max-width: 100vw; -webkit-text-size-adjust: 100
   .aging-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+/* =========================================================================
+   ALTIORA_MERCURY_PALETTE_V74 · Paleta Mercury sobre diseño v7.3 intacto
+   + Suite CFO v7.4 (13 Semanas, PAR-30, Dunning WA, What-If, P&L Holding)
+   ========================================================================= */
+#merc-skin-toggle, #cfo-v74-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 11px; border-radius: 9px;
+  border: 1px solid var(--line-2, #cbd5e1);
+  background: var(--surface, #ffffff); color: var(--ink, #111827);
+  font-size: 11.5px; font-weight: 700; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+  white-space: nowrap;
+}
+#merc-skin-toggle:hover, #cfo-v74-btn:hover {
+  background: var(--surface-2, #f8fafc); border-color: #94a3b8;
+}
+#cfo-v74-btn {
+  border-color: rgba(29, 78, 216, .35); color: #1d4ed8; background: #eff6ff;
+}
+[data-theme="dark"] #cfo-v74-btn {
+  border-color: rgba(59, 130, 246, .45); color: #60a5fa; background: rgba(59, 130, 246, .14);
+}
+
+/* --- Paleta Mercury / Banca Privada (Modo Claro) sobre layout v7.3 --- */
+html[data-skin="mercury"][data-theme="light"],
+html[data-skin="mercury"]:not([data-theme="dark"]) {
+  --brand: #1d4ed8;
+  --brand-2: #1e40af;
+  --brand-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  --brand-soft: #eef2ff;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --bg: #f9fafb;
+  --bg-app: #f9fafb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #f1f5f9;
+  --line: #e5e7eb;
+  --line-2: #d1d5db;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;
+  --muted-2: #9ca3af;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  --shadow-lg: 0 14px 32px -12px rgba(15, 23, 42, .12);
+  --sidebar-bg: #f8fafc;
+  --sidebar-ink: #4b5563;
+  --sidebar-active: #eef2ff;
+  --tabbar-bg: rgba(255, 255, 255, .95);
+  --radius: 14px;
+}
+
+/* --- Paleta Mercury / Dark Slate (Modo Oscuro) --- */
+html[data-skin="mercury"][data-theme="dark"] {
+  --brand: #3b82f6;
+  --brand-2: #2563eb;
+  --brand-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --brand-soft: rgba(59, 130, 246, .16);
+  --bg: #0d1017;
+  --bg-app: #0d1017;
+  --surface: #141821;
+  --surface-2: #191f2c;
+  --surface-3: #222a3a;
+  --line: #1f2633;
+  --line-2: #2e3748;
+  --ink: #f1f5f9;
+  --ink-2: #cbd5e1;
+  --muted: #94a3b8;
+  --muted-2: #64748b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .28);
+  --shadow-lg: 0 18px 36px -12px rgba(0, 0, 0, .55);
+  --sidebar-bg: #10141d;
+  --sidebar-ink: #94a3b8;
+  --sidebar-active: rgba(59, 130, 246, .15);
+  --tabbar-bg: rgba(13, 16, 23, .92);
+  --radius: 14px;
+}
+
+html[data-skin="mercury"] body { background: var(--bg-app) !important; color: var(--ink) !important; }
+
+/* Sidebar claro estilo Mercury (conserva estructura v7.3 completa) */
+html[data-skin="mercury"] .sidebar {
+  background: var(--sidebar-bg) !important;
+  border-right: 1px solid var(--line) !important;
+  color: var(--sidebar-ink) !important;
+  box-shadow: none !important;
+}
+html[data-skin="mercury"] .brand-text strong { color: var(--ink) !important; }
+html[data-skin="mercury"] .brand-text span { color: var(--muted) !important; }
+html[data-skin="mercury"] .nav-group { color: var(--muted-2) !important; }
+html[data-skin="mercury"] .nav-item { color: var(--sidebar-ink) !important; border-radius: 9px !important; }
+html[data-skin="mercury"] .nav-item:hover { background: var(--surface-3) !important; color: var(--ink) !important; }
+html[data-skin="mercury"] .nav-item.is-active {
+  background: var(--sidebar-active) !important; color: var(--brand) !important; font-weight: 600 !important;
+}
+html[data-skin="mercury"] .nav-item.is-active::before { background: var(--brand) !important; }
+html[data-skin="mercury"] .nav-item.is-active svg { color: var(--brand) !important; }
+html[data-skin="mercury"] .nav-badge { background: var(--surface-3) !important; color: var(--ink-2) !important; }
+
+/* Caja de Liquidez del sidebar en blanco limpio (sin degradado morado) */
+html[data-skin="mercury"] .side-card {
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+html[data-skin="mercury"] .side-card::after { display: none !important; }
+html[data-skin="mercury"] .side-card-label,
+html[data-skin="mercury"] .side-card-foot { color: var(--muted) !important; opacity: 1 !important; }
+html[data-skin="mercury"] .side-card-value { color: var(--ink) !important; }
+html[data-skin="mercury"] .side-card .progress { background: var(--surface-3) !important; }
+html[data-skin="mercury"] .side-card .progress > span { background: var(--brand) !important; }
+
+/* Topbar y 4 KPIs uniformes en blanco */
+html[data-skin="mercury"] .topbar {
+  background: var(--tabbar-bg) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+html[data-skin="mercury"] .btn-primary { background: var(--brand) !important; box-shadow: none !important; }
+html[data-skin="mercury"] .btn-primary:hover { background: var(--brand-2) !important; }
+html[data-skin="mercury"] .btn-success { background: var(--green) !important; box-shadow: none !important; }
+html[data-skin="mercury"] .kpi,
+html[data-skin="mercury"] .grid.g4 > .kpi:first-child,
+html[data-skin="mercury"] .grid.g5 > .kpi:first-child,
+html[data-skin="mercury"] .kpi-grid > .kpi:first-child {
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+html[data-skin="mercury"] .grid.g4 > .kpi:first-child .kpi-label,
+html[data-skin="mercury"] .grid.g5 > .kpi:first-child .kpi-label,
+html[data-skin="mercury"] .grid.g4 > .kpi:first-child .kpi-sub,
+html[data-skin="mercury"] .grid.g5 > .kpi:first-child .kpi-sub { color: var(--muted) !important; }
+html[data-skin="mercury"] .grid.g4 > .kpi:first-child .kpi-val,
+html[data-skin="mercury"] .grid.g5 > .kpi:first-child .kpi-val { color: var(--ink) !important; }
+html[data-skin="mercury"] .grid.g4 > .kpi:first-child .kpi-ico,
+html[data-skin="mercury"] .grid.g5 > .kpi:first-child .kpi-ico {
+  background: var(--brand-soft) !important; color: var(--brand) !important;
+}
+html[data-skin="mercury"] .card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* --- Franja de Salud de Cartera (PAR-30, Concentración Top-3, Eficiencia Cobro) --- */
+.cfo-risk-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 16px; box-shadow: var(--shadow);
+}
+.cfo-risk-item {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-2);
+}
+.cfo-risk-item strong { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cfo-risk-item.ok { background: var(--green-soft); border-color: transparent; color: var(--green); }
+.cfo-risk-item.ok strong { color: var(--green); }
+.cfo-risk-item.warn { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+.cfo-risk-item.warn strong { color: var(--amber); }
+.cfo-risk-item.bad { background: var(--red-soft); border-color: transparent; color: var(--red); }
+.cfo-risk-item.bad strong { color: var(--red); }
+
+/* --- Modal Suite CFO v7.4 --- */
+.cfo-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 12px;
+  border-bottom: 1px solid var(--line); margin-bottom: 14px;
+}
+.cfo-tab {
+  padding: 7px 13px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .15s ease;
+}
+.cfo-tab:hover { color: var(--ink); background: var(--surface-2); }
+.cfo-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.cfo-bar-mini { height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 4px; }
+.cfo-bar-mini > i { display: block; height: 100%; border-radius: 999px; background: var(--brand); }
+
 </style>
 </head>
 <body>
@@ -13129,7 +13318,7 @@ html, body { overflow-x: hidden; max-width: 100vw; -webkit-text-size-adjust: 100
  };
 
  root.App.aplicarCuadreBoveda = function (cuentaId) {
-  var c = ctaById(cuentaId);
+  var c = cuentaPorId(cuentaId);
   if (!c) return;
   var lib = saldoCuenta(c.id);
   var real = numVal('cuadre-saldo-real');
@@ -15257,6 +15446,511 @@ html, body { overflow-x: hidden; max-width: 100vw; -webkit-text-size-adjust: 100
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
  }
  render();
+
+
+ /* =========================================================================
+    SECCIÓN 42 · PALETA MERCURY (1-CLIC CLÁSICO) + SUITE CFO v7.4 (SIN RENT CAR)
+    1. Riesgo y eficiencia: PAR-30, Concentración Top-3 y % Eficiencia de Cobro
+    2. Flujo de caja rodante a 13 semanas (Entradas vs. Bancos/Tarjetas)
+    3. Cadencia escalonada de cobranza (Dunning WA + bitácora anti-duplicados)
+    4. Simulador What-If (Prestar en cartera vs. Abonar pasivo caro)
+    5. Estado de Resultados (P&L) real por unidad del holding (sin Rent Car)
+    ========================================================================= */
+ (function initAltioraV74Suite() {
+  var SKIN_KEY = 'altiora_ui_skin_v74';
+  var CFO_TAB_KEY = 'altiora_cfo_tab_v74';
+
+  function getSkin() {
+   try { return localStorage.getItem(SKIN_KEY) || 'mercury'; } catch (e) { return 'mercury'; }
+  }
+  function applySkin(skin) {
+   try { localStorage.setItem(SKIN_KEY, skin); } catch (e) {}
+   if (skin === 'mercury') document.documentElement.setAttribute('data-skin', 'mercury');
+   else document.documentElement.removeAttribute('data-skin');
+   updateToggleBtn();
+  }
+  function updateToggleBtn() {
+   var btn = document.getElementById('merc-skin-toggle');
+   if (!btn) return;
+   var isMerc = getSkin() === 'mercury';
+   btn.innerHTML = isMerc ? '↩️ Clásico' : '✨ Mercury';
+   btn.title = isMerc ? 'Volver a los colores clásicos v7.3' : 'Aplicar paleta limpia Mercury';
+  }
+
+  /* ---- 1. Métricas de Riesgo de Cartera (PAR-30, Concentración Top-3, Eficiencia) ---- */
+  function calcPortfolioRiskMetrics() {
+   var hoy = todayISO();
+   var activos = (db.prestamos || []).filter(function (p) { return estadoPrestamo(p, hoy) !== 'Liquidado'; });
+   var totalSaldo = r2(sum(activos, saldoCapitalP));
+   var par30Saldo = r2(sum(activos.filter(function (p) { return atrasoDiasP(p, hoy) > 30; }), saldoCapitalP));
+   var par30Pct = totalSaldo > 0 ? r2((par30Saldo / totalSaldo) * 100) : 0;
+
+   var byDeudor = {};
+   activos.forEach(function (p) {
+    var k = p.deudor || p.deudorId || p.id;
+    byDeudor[k] = r2((byDeudor[k] || 0) + saldoCapitalP(p));
+   });
+   var ranked = Object.keys(byDeudor).map(function (k) { return { nombre: k, saldo: byDeudor[k] }; })
+    .sort(function (a, b) { return b.saldo - a.saldo; });
+   var top3 = ranked.slice(0, 3);
+   var top3Saldo = r2(sum(top3, function (x) { return x.saldo; }));
+   var top3Pct = totalSaldo > 0 ? r2((top3Saldo / totalSaldo) * 100) : 0;
+
+   var recsPer = recibosValidos().filter(function (r) { return inGlobalPeriod(r.fecha); });
+   var cobradoPer = r2(sum(recsPer, function (r) { return num(r.montoDOP); }));
+   var vencidoActual = r2(sum(activos, function (p) { return vencidoP(p, hoy); }));
+   var baseExigible = r2(cobradoPer + vencidoActual);
+   var eficienciaPct = baseExigible > 0 ? r2((cobradoPer / baseExigible) * 100) : 100;
+
+   var atrasos = activos.map(function (p) { return atrasoDiasP(p, hoy); }).filter(function (d) { return d > 0; });
+   var promAtraso = atrasos.length ? Math.round(sum(atrasos) / atrasos.length) : 0;
+
+   return {
+    totalSaldo: totalSaldo, par30Saldo: par30Saldo, par30Pct: par30Pct,
+    top3: top3, top3Saldo: top3Saldo, top3Pct: top3Pct,
+    cobradoPer: cobradoPer, vencidoActual: vencidoActual,
+    eficienciaPct: eficienciaPct, promAtraso: promAtraso
+   };
+  }
+
+  /* ---- 2. Flujo de Caja Rodante a 13 Semanas (SIN Rent Car) ---- */
+  function calcCashFlow13Weeks(incluirTope) {
+   var hoy = todayISO();
+   var saldo = liquidezTotal();
+   var weeks = [];
+   var topeSemanal = incluirTope ? r2((num(db.config && db.config.topeSupervivenciaDOP) || 0) / 4.33) : 0;
+   var minSaldo = saldo, minWeek = 'Hoy';
+
+   for (var w = 0; w < 13; w++) {
+    var ini = isoAddDays(hoy, w * 7);
+    var fin = isoAddDays(hoy, w * 7 + 6);
+    var entCartera = 0, entRentas = 0, entIgualas = 0, salBancos = 0;
+
+    // Entradas: cuotas de préstamos programadas en esa semana
+    (db.prestamos || []).forEach(function (p) {
+     if (estadoPrestamo(p, hoy) === 'Liquidado') return;
+     (p.cuotas || []).forEach(function (c) {
+      if (cuotaPagada(c)) return;
+      if (c.fecha >= ini && c.fecha <= fin) {
+       entCartera = r2(entCartera + cuotaPendiente(c));
+      }
+     });
+    });
+
+    // Día por día dentro de la semana para rentas, igualas y pagos de bancos/tarjetas
+    for (var dOff = 0; dOff < 7; dOff++) {
+     var fDay = isoAddDays(ini, dOff);
+     var dom = dayOf(fDay);
+     (db.alquileres || []).forEach(function (al) {
+      if (al.estado === 'Activa' && num(al.diaCobro) === dom) {
+       entRentas = r2(entRentas + (num(al.rentaDOP) * (num(al.comisionPct) || 10) / 100));
+      }
+     });
+     (db.igualas || []).forEach(function (ig) {
+      if (ig.estado === 'Activa' && num(ig.diaFacturacion) === dom) {
+       entIgualas = r2(entIgualas + num(ig.montoDOP));
+      }
+     });
+     (db.pasivos || []).forEach(function (ps) {
+      if (num(ps.diaPago) === dom && num(ps.cuotaDOP) > 0) {
+       salBancos = r2(salBancos + num(ps.cuotaDOP));
+      }
+     });
+    }
+
+    var entradas = r2(entCartera + entRentas + entIgualas);
+    var salidas = r2(salBancos + topeSemanal);
+    var neto = r2(entradas - salidas);
+    var saldoIni = saldo;
+    saldo = r2(saldo + neto);
+    var lbl = 'Sem ' + (w + 1);
+    if (saldo < minSaldo) { minSaldo = saldo; minWeek = lbl + ' (' + fmtDayMonth(ini) + ')'; }
+
+    weeks.push({
+     n: w + 1, label: lbl, ini: ini, fin: fin,
+     saldoIni: saldoIni, entCartera: entCartera, entRentas: entRentas, entIgualas: entIgualas,
+     entradas: entradas, salBancos: salBancos, topeSemanal: topeSemanal,
+     salidas: salidas, neto: neto, saldoFin: saldo
+    });
+   }
+   return { weeks: weeks, saldoInicial: liquidezTotal(), saldoFinal: saldo, minSaldo: minSaldo, minWeek: minWeek };
+  }
+
+  /* ---- 3. Cadencia Escalonada de Cobranza (Dunning WA + Bitácora Anti-Duplicados) ---- */
+  function ensureGestiones() {
+   if (!Array.isArray(db.gestionesCobro)) db.gestionesCobro = [];
+   return db.gestionesCobro;
+  }
+
+  function getDunningStage(p, hoy) {
+   var dias = atrasoDiasP(p, hoy);
+   var pc = proximaCuota(p);
+   var diasParaVencer = pc ? daysBetween(hoy, pc.fecha) : 99;
+   if (dias >= 31) return { nivel: 4, tag: 'Nivel 4 · Pre-Jurídico (+31d)', badge: 'b-red', dias: dias };
+   if (dias >= 8) return { nivel: 3, tag: 'Nivel 3 · Mora Firme (8–30d)', badge: 'b-red', dias: dias };
+   if (dias >= 1) return { nivel: 2, tag: 'Nivel 2 · Recordatorio (1–7d)', badge: 'b-amber', dias: dias };
+   if (diasParaVencer >= 0 && diasParaVencer <= 2) return { nivel: 1, tag: 'Nivel 1 · Preventivo (≤2d)', badge: 'b-sky', dias: -diasParaVencer };
+   return null;
+  }
+
+  function buildDunningMessage(p, stage) {
+   var hoy = todayISO();
+   var emp = (db.config && db.config.empresa) || 'Altiora';
+   var pc = proximaCuota(p);
+   var venc = vencidoP(p, hoy);
+   var mora = moraTotalP(p, hoy);
+   var monto = venc > 0 ? venc : (pc ? cuotaPendiente(pc) : 0);
+
+   if (stage.nivel === 1) {
+    return 'Hola ' + p.deudor + ', le saludamos de ' + emp + '. Le recordamos amablemente que su cuota #' + (pc ? pc.n : '') +
+     ' del préstamo ' + p.id + ' por ' + money(monto) + ' vence el ' + (pc ? fmtDate(pc.fecha) : 'próximamente') +
+     '. Quedamos atentos a su comprobante. ¡Gracias!';
+   }
+   if (stage.nivel === 2) {
+    return 'Hola ' + p.deudor + ', le escribimos de ' + emp + '. Notamos un atraso de ' + stage.dias + ' día(s) en su préstamo ' + p.id +
+     ' por un balance exigible de ' + money(monto) + '. Por favor confírmenos hoy la hora de su pago para mantener su historial al día.';
+   }
+   if (stage.nivel === 3) {
+    return 'Estimado(a) ' + p.deudor + ', le contactamos de ' + emp + ' respecto a su préstamo ' + p.id + ', el cual registra ' +
+     stage.dias + ' días de atraso. Monto exigible a hoy: ' + money(monto) + (mora > 0 ? ' (incluye mora de ' + money(mora) + ')' : '') +
+     '. Necesitamos formalizar pago o acuerdo de promesa hoy mismo para evitar cargos adicionales.';
+   }
+   return 'AVISO FORMAL · ' + emp + '. Estimado(a) ' + p.deudor + ', su préstamo ' + p.id + ' presenta ' + stage.dias +
+    ' días de atraso crítico con balance vencido de ' + money(monto) + '. Le otorgamos un plazo final de 48 horas para regularizar o acordar liquidación antes de proceder a gestión legal conforme al pagaré suscrito.';
+  }
+
+  function getLastGestion(prestamoId) {
+   return ensureGestiones().filter(function (g) { return g.prestamoId === prestamoId; })
+    .sort(function (a, b) { return (a.ts || '') < (b.ts || '') ? 1 : -1; })[0] || null;
+  }
+
+  root.App.ejecutarDunningWA = function (prestamoId) {
+   var p = lnById(prestamoId);
+   if (!p) return;
+   var hoy = todayISO();
+   var stage = getDunningStage(p, hoy) || { nivel: 2, tag: 'Seguimiento', dias: atrasoDiasP(p, hoy) };
+   var msg = buildDunningMessage(p, stage);
+   var deu = (db.deudores || []).filter(function (d) { return d.id === p.deudorId; })[0] || {};
+   var tel = String(deu.whatsapp || deu.tel || '').replace(/\D+/g, '');
+
+   ensureGestiones().unshift({
+    id: uid('GES'), prestamoId: p.id, deudor: p.deudor, fecha: hoy,
+    ts: new Date().toISOString(), nivel: stage.nivel, canal: 'WhatsApp',
+    nota: stage.tag
+   });
+   save();
+
+   var url = tel
+    ? ('https://wa.me/' + tel + '?text=' + encodeURIComponent(msg))
+    : ('https://wa.me/?text=' + encodeURIComponent(msg));
+   window.open(url, '_blank');
+   toast('Gestión Nivel ' + stage.nivel + ' registrada para ' + p.deudor + '.', 'ok');
+   if (document.getElementById('cfo-v74-modal')) root.App.openSuiteCFO('dunning');
+  };
+
+  /* ---- 4. Estado de Resultados (P&L) Real por Unidad del Holding (SIN Rent Car) ---- */
+  function calcHoldingPnL() {
+   var m = metrics();
+   var movsPer = movsValidos().filter(function (x) { return inGlobalPeriod(x.fecha); });
+   var factor = periodMonthsFactor();
+
+   // Unidad 1: Cartera de Préstamos (solo interés + mora, NO devolución de capital)
+   var ingPrestamos = r2(m.interesMes + m.moraMes);
+
+   // Unidad 2: Inmobiliaria (ingresos operativos inmobiliarios - costos inyectados en el período)
+   var ingInmob = r2(sum(movsPer.filter(function (x) {
+    return x.tipo === 'Ingreso' && (x.flujo === 'Inmobiliaria' || /inmueble|comisión venta/i.test(x.categoria || ''));
+   }), function (x) { return x.montoDOP; }));
+   var gasInmob = r2(sum(db.inmuebles || [], function (i) {
+    return sum((i.costos || []).filter(function (c) { return inGlobalPeriod(c.fecha); }), function (c) { return c.montoDOP; });
+   }));
+
+   // Unidad 3: Inquilinato (comisiones reales cobradas/administradas)
+   var ingInquil = r2(m.rentasMes);
+
+   // Unidad 4: Igualas y Trámites (igualas + honorarios, excluyendo terceros en custodia)
+   var ingIgualas = r2(m.igualasMes);
+
+   var unidades = [
+    { nombre: 'Cartera de Préstamos', ingresos: ingPrestamos, gastos: 0, neto: ingPrestamos, nota: 'Interés + mora cobrados (excluye retorno de capital)' },
+    { nombre: 'Igualas y Trámites', ingresos: ingIgualas, gastos: 0, neto: ingIgualas, nota: 'Honorarios recurrentes (excluye fondos de terceros)' },
+    { nombre: 'Inquilinato (Comisiones)', ingresos: ingInquil, gastos: 0, neto: ingInquil, nota: 'Comisión neta sobre rentas administradas' },
+    { nombre: 'Inmobiliaria', ingresos: ingInmob, gastos: gasInmob, neto: r2(ingInmob - gasInmob), nota: 'Comisiones/cierres menos costos inyectados' }
+   ];
+
+   var totalIngresosOp = r2(sum(unidades, function (u) { return u.ingresos; }));
+   var totalGastosDir = r2(sum(unidades, function (u) { return u.gastos; }));
+   var gastosFijos = r2(sum(movsPer.filter(function (x) { return x.tipo === 'Egreso' && x.flujo === 'Gasto Fijo'; }), function (x) { return x.montoDOP; }));
+   var costoFinanciero = r2(sum(db.pasivos || [], function (p) { return num(p.saldoDOP) * num(p.tasaAnualPct) / 100 / 12; }) * factor);
+   var dgiiCosto = r2(m.dgiiMes);
+   var utilidadNeta = r2(totalIngresosOp - totalGastosDir - gastosFijos - costoFinanciero - dgiiCosto);
+   var margenPct = totalIngresosOp > 0 ? r2((utilidadNeta / totalIngresosOp) * 100) : 0;
+
+   return {
+    unidades: unidades, totalIngresosOp: totalIngresosOp, totalGastosDir: totalGastosDir,
+    gastosFijos: gastosFijos, costoFinanciero: costoFinanciero, dgiiCosto: dgiiCosto,
+    utilidadNeta: utilidadNeta, margenPct: margenPct
+   };
+  }
+
+  /* ---- 5. Modal Unificado: Suite CFO v7.4 ---- */
+  function renderCFOTabContent(tab) {
+   var hoy = todayISO();
+
+   if (tab === 'cashflow13') {
+    var incTope = !!state._cfoIncTope;
+    var cf = calcCashFlow13Weeks(incTope);
+    return `
+     <div class="between wrap" style="margin-bottom:12px">
+      <div class="mini">Cruza cobros programados (cartera, inquilinato e igualas) contra tus cuotas de bancos y tarjetas.</div>
+      <label class="row" style="font-size:12px;font-weight:600;cursor:pointer">
+       <input type="checkbox" ${incTope ? 'checked' : ''} onchange="App._toggleCfoTope(this.checked)"> Incluir tope de supervivencia semanal
+      </label>
+     </div>
+     <div class="grid g4" style="margin-bottom:14px">
+      <div class="alert-card" style="margin:0"><div class="alert-title">Liquidez inicial</div><div class="alert-metric" style="font-size:18px">${money(cf.saldoInicial)}</div></div>
+      <div class="alert-card" style="margin:0"><div class="alert-title">Saldo mínimo proyectado</div><div class="alert-metric ${cf.minSaldo < 0 ? 'neg' : 'pos'}" style="font-size:18px">${money(cf.minSaldo)}<small>${esc(cf.minWeek)}</small></div></div>
+      <div class="alert-card" style="margin:0"><div class="alert-title">Saldo final (Sem 13)</div><div class="alert-metric ${cf.saldoFinal < 0 ? 'neg' : 'pos'}" style="font-size:18px">${money(cf.saldoFinal)}</div></div>
+      <div class="alert-card" style="margin:0"><div class="alert-title">Semanas en déficit</div><div class="alert-metric" style="font-size:18px">${cf.weeks.filter(function (w) { return w.saldoFin < 0; }).length} / 13</div></div>
+     </div>
+     <div class="card"><div class="card-body tight table-wrap">
+      <table class="table">
+       <thead><tr><th>Semana</th><th>Rango</th><th class="num">Saldo inicial</th><th class="num">Entradas</th><th class="num">Salidas bancos</th><th class="num">Neto</th><th class="num">Saldo final</th></tr></thead>
+       <tbody>${cf.weeks.map(function (w) {
+        return `<tr>
+         <td class="strong">${w.label}</td>
+         <td class="mini nowrap">${fmtDayMonth(w.ini)} – ${fmtDayMonth(w.fin)}</td>
+         <td class="num">${money(w.saldoIni)}</td>
+         <td class="num pos">+${money(w.entradas)}</td>
+         <td class="num neg">-${money(w.salidas)}</td>
+         <td class="num ${w.neto >= 0 ? 'pos' : 'neg'}">${w.neto >= 0 ? '+' : ''}${money(w.neto)}</td>
+         <td class="num strong ${w.saldoFin < 0 ? 'neg' : ''}">${money(w.saldoFin)}</td>
+        </tr>`;
+       }).join('')}</tbody>
+      </table>
+     </div></div>`;
+   }
+
+   if (tab === 'dunning') {
+    var cola = (db.prestamos || []).filter(function (p) { return estadoPrestamo(p, hoy) !== 'Liquidado'; })
+     .map(function (p) { return { p: p, st: getDunningStage(p, hoy), last: getLastGestion(p.id), venc: vencidoP(p, hoy) }; })
+     .filter(function (x) { return !!x.st; })
+     .sort(function (a, b) { return b.st.nivel - a.st.nivel || b.venc - a.venc; });
+
+    return `
+     <div class="callout" style="margin-bottom:12px">
+      <b>Cadencia automática anti-duplicados:</b> cada préstamo se clasifica en Nivel 1 (Preventivo), Nivel 2 (1–7d), Nivel 3 (8–30d) o Nivel 4 (Pre-Jurídico +31d) y registra el último envío por WhatsApp.
+     </div>
+     <div class="card"><div class="card-body tight table-wrap">
+      <table class="table">
+       <thead><tr><th>Deudor / Préstamo</th><th>Etapa sugerida</th><th class="num">Exigible</th><th>Último contacto</th><th></th></tr></thead>
+       <tbody>${cola.map(function (x) {
+        var yaHoy = x.last && x.last.fecha === hoy;
+        var lastTxt = x.last
+         ? (yaHoy ? '<span class="badge b-green">✓ Contactado hoy</span>' : (fmtDate(x.last.fecha) + ' · Nivel ' + x.last.nivel))
+         : '<span class="mini">Sin gestiones</span>';
+        return `<tr>
+         <td><div class="strong">${esc(x.p.deudor)}</div><div class="sub">${esc(x.p.id)} · ${esc(x.p.frecuencia)}</div></td>
+         <td><span class="badge ${x.st.badge}">${esc(x.st.tag)}</span></td>
+         <td class="num strong ${x.venc > 0 ? 'neg' : ''}">${money(x.venc || (proximaCuota(x.p) ? cuotaPendiente(proximaCuota(x.p)) : 0))}</td>
+         <td>${lastTxt}</td>
+         <td class="nowrap">
+          <button class="btn ${yaHoy ? 'btn-outline' : 'btn-success'} btn-sm" onclick="App.ejecutarDunningWA('${x.p.id}')">📲 ${yaHoy ? 'Reenviar WA' : 'Enviar WA'}</button>
+         </td>
+        </tr>`;
+       }).join('') || '<tr><td colspan="5"><div class="empty">Sin cobros preventivos ni vencidos pendientes en la cola.</div></td></tr>'}</tbody>
+      </table>
+     </div></div>`;
+   }
+
+   if (tab === 'whatif') {
+    var pasivosOrden = (db.pasivos || []).filter(function (ps) { return num(ps.saldoDOP) > 0; })
+     .slice().sort(function (a, b) { return num(b.tasaAnualPct) - num(a.tasaAnualPct); });
+    var defPasivo = state._wiPasivoId || (pasivosOrden[0] ? pasivosOrden[0].id : '');
+    var monto = num(state._wiMonto) || 100000;
+    var tasaMes = state._wiTasaMes != null ? num(state._wiTasaMes) : 10;
+    var riesgoPct = state._wiRiesgoPct != null ? num(state._wiRiesgoPct) : 15;
+    var psObj = pasivosOrden.filter(function (x) { return x.id === defPasivo; })[0] || pasivosOrden[0];
+
+    var ingBrutoAnual = r2(monto * (tasaMes / 100) * 12);
+    var ingAjustadoAnual = r2(ingBrutoAnual * (1 - riesgoPct / 100));
+    var tasaDeudaAnual = psObj ? num(psObj.tasaAnualPct) : 36;
+    var montoAplicable = psObj ? Math.min(monto, num(psObj.saldoDOP)) : monto;
+    var ahorroDeudaAnual = r2(montoAplicable * (tasaDeudaAnual / 100));
+    var liquidaPasivo = psObj && monto >= num(psObj.saldoDOP);
+    var cuotaLibAnual = liquidaPasivo ? r2(num(psObj.cuotaDOP) * 12) : 0;
+    var diff = r2(ingAjustadoAnual - ahorroDeudaAnual);
+
+    return `
+     <div class="grid g4" style="margin-bottom:14px">
+      <div class="field"><label class="label">Capital disponible (RD$)</label><input class="input" type="number" id="wi-monto" value="${monto}" onchange="App._updWhatIf()"></div>
+      <div class="field"><label class="label">Tasa si prestas (% mensual)</label><input class="input" type="number" step="0.5" id="wi-tasa" value="${tasaMes}" onchange="App._updWhatIf()"></div>
+      <div class="field"><label class="label">Ajuste riesgo mora (%)</label><input class="input" type="number" step="1" id="wi-riesgo" value="${riesgoPct}" onchange="App._updWhatIf()"></div>
+      <div class="field"><label class="label">Pasivo objetivo a abonar</label>
+       <select class="select" id="wi-pasivo" onchange="App._updWhatIf()">
+        ${pasivosOrden.map(function (ps) {
+         return '<option value="' + esc(ps.id) + '"' + (ps.id === defPasivo ? ' selected' : '') + '>' + esc(ps.acreedor) + ' (' + pct(ps.tasaAnualPct) + ' anual · ' + moneyShort(ps.saldoDOP) + ')</option>';
+        }).join('')}
+       </select>
+      </div>
+     </div>
+     <div class="grid g2" style="margin-bottom:14px">
+      <div class="card"><div class="card-head"><h3>Escenario A · Recolocar en Cartera</h3></div><div class="card-body">
+       <div class="kv"><span>Ingreso bruto estimado (12 meses)</span><span>${money(ingBrutoAnual)}</span></div>
+       <div class="kv"><span>Ingreso neto ajustado por mora (${riesgoPct}%)</span><span class="pos"><b>${money(ingAjustadoAnual)}</b></span></div>
+       <div class="kv"><span>Flujo mensual estimado</span><span>${money(r2(ingAjustadoAnual / 12))} / mes</span></div>
+      </div></div>
+      <div class="card"><div class="card-head"><h3>Escenario B · Abonar a ${esc(psObj ? psObj.acreedor : 'Pasivo')}</h3></div><div class="card-body">
+       <div class="kv"><span>Interés ahorrado garantizado (12 meses)</span><span class="pos"><b>${money(ahorroDeudaAnual)}</b></span></div>
+       <div class="kv"><span>¿Liquida este pasivo por completo?</span><span>${liquidaPasivo ? '<span class="badge b-green">Sí · Libera ' + money(psObj.cuotaDOP) + '/mes</span>' : '<span class="badge b-slate">Abono parcial</span>'}</span></div>
+       <div class="kv"><span>Flujo liberado en cuotas (anual)</span><span>${money(cuotaLibAnual)}</span></div>
+      </div></div>
+     </div>
+     <div class="callout ${diff >= 0 ? 'good' : 'warn'}">
+      <b>Veredicto financiero:</b> ${diff >= 0
+       ? 'Con una tasa de ' + pct(tasaMes) + '/mes (aún descontando ' + riesgoPct + '% por riesgo), recolocar en cartera supera en <b>' + money(diff) + '/año</b> al ahorro garantizado de ' + pct(tasaDeudaAnual) + ' anual en ' + esc(psObj ? psObj.acreedor : 'deuda') + (liquidaPasivo ? ', aunque liquidar ese pasivo te liberaría ' + money(psObj.cuotaDOP) + ' fijos cada mes.' : '.')
+       : 'Abonar a <b>' + esc(psObj ? psObj.acreedor : 'tu pasivo más caro') + '</b> (' + pct(tasaDeudaAnual) + ' anual libre de riesgo) supera en <b>' + money(Math.abs(diff)) + '/año</b> al retorno ajustado por riesgo de recolocar.'}
+     </div>`;
+   }
+
+   // Tab P&L Real por Unidad del Holding (SIN Rent Car)
+   var pnl = calcHoldingPnL();
+   var maxU = Math.max.apply(null, pnl.unidades.map(function (u) { return Math.max(0, u.ingresos); }).concat([1]));
+   return `
+    <div class="grid g4" style="margin-bottom:14px">
+     <div class="alert-card" style="margin:0"><div class="alert-title">Ingresos operativos (${esc(periodLabel())})</div><div class="alert-metric pos" style="font-size:18px">${money(pnl.totalIngresosOp)}</div></div>
+     <div class="alert-card" style="margin:0"><div class="alert-title">Costo financiero deuda</div><div class="alert-metric neg" style="font-size:18px">-${money(pnl.costoFinanciero)}</div></div>
+     <div class="alert-card" style="margin:0"><div class="alert-title">Gastos fijos + DGII</div><div class="alert-metric neg" style="font-size:18px">-${money(r2(pnl.gastosFijos + pnl.dgiiCosto))}</div></div>
+     <div class="alert-card" style="margin:0"><div class="alert-title">Utilidad neta real</div><div class="alert-metric ${pnl.utilidadNeta >= 0 ? 'pos' : 'neg'}" style="font-size:18px">${money(pnl.utilidadNeta)}<small>Margen neto: ${pct(pnl.margenPct)}</small></div></div>
+    </div>
+    <div class="card"><div class="card-body tight table-wrap">
+     <table class="table">
+      <thead><tr><th>Unidad de negocio (Holding)</th><th class="num">Ingresos reales</th><th class="num">Costos directos</th><th class="num">Contribución neta</th><th>Participación</th></tr></thead>
+      <tbody>${pnl.unidades.map(function (u) {
+       var w = Math.max(2, Math.round((Math.max(0, u.ingresos) / maxU) * 100));
+       return `<tr>
+        <td><div class="strong">${esc(u.nombre)}</div><div class="sub">${esc(u.nota)}</div></td>
+        <td class="num pos">${money(u.ingresos)}</td>
+        <td class="num ${u.gastos > 0 ? 'neg' : ''}">${u.gastos > 0 ? '-' + money(u.gastos) : '—'}</td>
+        <td class="num strong ${u.neto >= 0 ? 'pos' : 'neg'}">${money(u.neto)}</td>
+        <td style="min-width:120px"><div class="cfo-bar-mini"><i style="width:${w}%"></i></div></td>
+       </tr>`;
+      }).join('')}</tbody>
+     </table>
+    </div></div>`;
+  }
+
+  root.App.openSuiteCFO = function (tab) {
+   var t = tab || localStorage.getItem(CFO_TAB_KEY) || 'cashflow13';
+   try { localStorage.setItem(CFO_TAB_KEY, t); } catch (e) {}
+   openModal(`<div class="modal-backdrop" id="cfo-v74-modal" onclick="if(event.target===this)App.closeModal()"><div class="modal-card lg">
+    <div class="modal-head">
+     <div><h3>📈 Suite CFO · Control de Liquidez, Riesgo y Cobranza</h3><p>Herramientas ejecutivas independientes para Altiora Core (${esc(periodLabel())})</p></div>
+     <button class="btn btn-outline btn-sm" onclick="App.closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+     <div class="cfo-tabs">
+      <button type="button" class="cfo-tab ${t === 'cashflow13' ? 'active' : ''}" onclick="App.openSuiteCFO('cashflow13')">📅 Flujo 13 Semanas</button>
+      <button type="button" class="cfo-tab ${t === 'dunning' ? 'active' : ''}" onclick="App.openSuiteCFO('dunning')">📲 Cobranza Escalonada</button>
+      <button type="button" class="cfo-tab ${t === 'whatif' ? 'active' : ''}" onclick="App.openSuiteCFO('whatif')">⚖️ Simulador What-If</button>
+      <button type="button" class="cfo-tab ${t === 'pnl' ? 'active' : ''}" onclick="App.openSuiteCFO('pnl')">📊 P&amp;L por Unidad</button>
+     </div>
+     ${renderCFOTabContent(t)}
+    </div>
+    <div class="modal-foot"><button class="btn btn-primary" onclick="App.closeModal()">Cerrar</button></div>
+   </div></div>`);
+  };
+
+  root.App._toggleCfoTope = function (checked) {
+   state._cfoIncTope = !!checked;
+   root.App.openSuiteCFO('cashflow13');
+  };
+
+  root.App._updWhatIf = function () {
+   var mEl = document.getElementById('wi-monto');
+   var tEl = document.getElementById('wi-tasa');
+   var rEl = document.getElementById('wi-riesgo');
+   var pEl = document.getElementById('wi-pasivo');
+   if (mEl) state._wiMonto = num(mEl.value);
+   if (tEl) state._wiTasaMes = num(tEl.value);
+   if (rEl) state._wiRiesgoPct = num(rEl.value);
+   if (pEl) state._wiPasivoId = pEl.value;
+   root.App.openSuiteCFO('whatif');
+  };
+
+  function injectTopbarV74Controls() {
+   var bar = document.querySelector('.topbar-actions');
+   if (!bar) return;
+
+   if (!document.getElementById('merc-skin-toggle')) {
+    var tgl = document.createElement('button');
+    tgl.id = 'merc-skin-toggle';
+    tgl.type = 'button';
+    tgl.onclick = function () {
+     var next = getSkin() === 'mercury' ? 'classic' : 'mercury';
+     applySkin(next);
+     toast(next === 'mercury' ? 'Paleta Mercury activada' : 'Colores clásicos v7.3 restaurados', 'ok');
+    };
+    bar.insertBefore(tgl, bar.firstChild);
+    updateToggleBtn();
+   } else {
+    updateToggleBtn();
+   }
+
+   if (!document.getElementById('cfo-v74-btn')) {
+    var cfoBtn = document.createElement('button');
+    cfoBtn.id = 'cfo-v74-btn';
+    cfoBtn.type = 'button';
+    cfoBtn.innerHTML = '📈 Suite CFO';
+    cfoBtn.title = 'Flujo 13 semanas, Cobranza escalonada, What-If y P&L';
+    cfoBtn.onclick = function () { root.App.openSuiteCFO(); };
+    var tglEl = document.getElementById('merc-skin-toggle');
+    if (tglEl && tglEl.nextSibling) bar.insertBefore(cfoBtn, tglEl.nextSibling);
+    else bar.insertBefore(cfoBtn, bar.firstChild);
+   }
+  }
+
+  function injectRiskStripOnDashboard() {
+   if (state.tab !== 'dashboard') return;
+   var viewEl = document.getElementById('view');
+   if (!viewEl || viewEl.querySelector('.cfo-risk-strip')) return;
+   var kpisGrid = viewEl.querySelector('.grid.g4');
+   if (!kpisGrid) return;
+
+   var r = calcPortfolioRiskMetrics();
+   var parCls = r.par30Pct > 15 ? 'bad' : (r.par30Pct > 5 ? 'warn' : 'ok');
+   var topCls = r.top3Pct > 45 ? 'warn' : 'ok';
+   var efiCls = r.eficienciaPct >= 80 ? 'ok' : (r.eficienciaPct >= 55 ? 'warn' : 'bad');
+
+   var strip = document.createElement('div');
+   strip.className = 'cfo-risk-strip';
+   strip.innerHTML =
+    '<span class="cfo-risk-item ' + parCls + '" title="Porcentaje del saldo capital en préstamos con más de 30 días de atraso">PAR-30: <strong>' + pct(r.par30Pct) + '</strong></span>' +
+    '<span class="cfo-risk-item ' + topCls + '" title="Concentración de cartera en los 3 mayores deudores: ' + esc(r.top3.map(function (x) { return x.nombre; }).join(', ')) + '">Concentración Top-3: <strong>' + pct(r.top3Pct) + '</strong></span>' +
+    '<span class="cfo-risk-item ' + efiCls + '" title="Cobrado en el período vs. total exigible">Eficiencia cobro: <strong>' + pct(r.eficienciaPct) + '</strong></span>' +
+    '<span class="cfo-risk-item">Atraso prom.: <strong>' + r.promAtraso + 'd</strong></span>' +
+    '<div class="row wrap" style="margin-left:auto">' +
+     '<button type="button" class="btn btn-outline btn-sm" onclick="App.openSuiteCFO(\'cashflow13\')">📅 13 Semanas</button>' +
+     '<button type="button" class="btn btn-outline btn-sm" onclick="App.openSuiteCFO(\'dunning\')">📲 Cobranza WA</button>' +
+     '<button type="button" class="btn btn-outline btn-sm" onclick="App.openSuiteCFO(\'whatif\')">⚖️ What-If</button>' +
+     '<button type="button" class="btn btn-outline btn-sm" onclick="App.openSuiteCFO(\'pnl\')">📊 P&amp;L</button>' +
+    '</div>';
+
+   kpisGrid.insertAdjacentElement('afterend', strip);
+  }
+
+  var _origRenderV74 = render;
+  render = function () {
+   var out = _origRenderV74.apply(this, arguments);
+   injectTopbarV74Controls();
+   injectRiskStripOnDashboard();
+   return out;
+  };
+
+  applySkin(getSkin());
+  injectTopbarV74Controls();
+  injectRiskStripOnDashboard();
+ })();
 
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
